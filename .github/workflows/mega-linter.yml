@@ -1,0 +1,56 @@
+# This workflow executes several linters on changed files based on languages used in your code base whenever
+# you push a code or open a pull request.
+name: Lint Code Base
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+env:
+  # Validates all source when push on master, else just the git diff with master.
+  VALIDATE_ALL: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+
+jobs:
+  run-lint:
+    runs-on: ubuntu-latest
+
+    permissions:
+      # issues and pull-requests permissions to write results as pull
+      # request comments. Omit them if you don't need summary comments
+      issues: write
+      pull-requests: write
+      # To report GitHub Actions status checks. Omit if you don't need
+      # to update commit status
+      statuses: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ env.VALIDATE_ALL == 'true' && 1 || 0 }}
+
+      - name: MegaLinter
+        uses: oxsecurity/megalinter@v10
+        env:
+          VALIDATE_ALL_CODEBASE: ${{ env.VALIDATE_ALL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload MegaLinter artifacts
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: MegaLinter reports
+          include-hidden-files: "true"
+          path: |
+            megalinter-reports
+            mega-linter.log
