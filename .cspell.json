@@ -8,8 +8,7 @@
     "ktlint",
     "detekt",
     "devskim",
-    "pyrightconfig",
-    "lycheeignore"
+    "pyrightconfig"
   ],
   "ignorePaths": [
     "**/node_modules/**",
