@@ -1,6 +1,6 @@
 # My solutions for the exercises from [The Pragmatic Programmer, 20th Anniversary Edition](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/)
 
-[![MegaLinter](https://github.com/OldIMP/pragmatic_programmer/workflows/MegaLinter/badge.svg?branch=master)](https://github.com/OldIMP/pragmatic_programmer/actions?query=workflow%3AMegaLinter+branch%3Amaster)
+[![MegaLinter](https://github.com/OldIMP/pragmatic_programmer/workflows/MegaLinter/badge.svg)](https://github.com/OldIMP/pragmatic_programmer/actions?query=workflow%3AMegaLinter)
 
 ## In Python
 
