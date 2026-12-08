@@ -5,11 +5,19 @@ name: Lint Code Base
 permissions:
   contents: read
 
-on: push
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
   cancel-in-progress: true
+
+env:
+  # Validates all source when push on master, else just the git diff with master.
+  VALIDATE_ALL: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
 
 jobs:
   run-lint:
@@ -26,13 +34,15 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: ${{ env.VALIDATE_ALL == 'true' && 1 || 0 }}
 
       - name: MegaLinter
         uses: oxsecurity/megalinter@v9
         env:
+          VALIDATE_ALL_CODEBASE: ${{ env.VALIDATE_ALL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload MegaLinter artifacts
