@@ -119,6 +119,10 @@ def camel_to_snake(root: Path, *, write: bool = False) -> list[Occurrence]:
             previous_stop = stop
 
         if write and rewritten:
+            backup_path = root / "backup" / path.relative_to(root)
+            backup_path.parent.mkdir(parents=True, exist_ok=True)
+            path.move(backup_path)
+
             rewritten.append(source[previous_stop:])
             path.write_bytes(b"".join(rewritten))
 

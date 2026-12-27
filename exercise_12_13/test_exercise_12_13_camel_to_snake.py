@@ -14,19 +14,33 @@ def _files_by_path(root: Path) -> dict[Path, bytes]:
     }
 
 
-def test_rewrite_matches_expected_tree(tmp_path: Path) -> None:
-    """The rewritten tree matches every provided expected file at the same path."""
+def test_rewrite_matches_expected_tree_and_backup(tmp_path: Path) -> None:
+    """The rewritten tree matches every provided expected file at the same path.
+    Only rewritten files are backed up with their original contents.
+    """
     fixtures = Path(__file__).with_name("test_data")
-    shutil.copytree(fixtures / "source", tmp_path, dirs_exist_ok=True)
+    source = fixtures / "source"
+    shutil.copytree(source, tmp_path, dirs_exist_ok=True)
 
     camel_to_snake(tmp_path, write=True)
 
-    assert _files_by_path(tmp_path) == _files_by_path(fixtures / "expected")
+    backup = "backup"
+    actual_rewritten = {
+        p: b for p, b in _files_by_path(tmp_path).items() if p.parts[0] != backup
+    }
+    expected_rewritten = _files_by_path(fixtures / "expected")
+    assert actual_rewritten == expected_rewritten
+
+    expected_backup = {
+        p: b for p, b in _files_by_path(source).items() if b != expected_rewritten[p]
+    }
+    assert _files_by_path(tmp_path / backup) == expected_backup
 
 
 def test_report_does_not_write(tmp_path: Path) -> None:
     """Report original locations of real matches without changing any files."""
-    source = tmp_path / "main.js"
+    filename = "main.js"
+    source = tmp_path / filename
     code = b'// ignoreThis\r\nconst fetchHTTP2Data = "keepThis";\r\nfetchHTTP2Data;\r\n'
     source.write_bytes(code)
     (tmp_path / "notes.txt").write_text("ignoreThis", encoding=ENCODING)
@@ -37,9 +51,13 @@ def test_report_does_not_write(tmp_path: Path) -> None:
     ]
     assert source.read_bytes() == code
 
+    backup = tmp_path / "backup"
+    assert not (backup).exists()
+
     camel_to_snake(tmp_path, write=True)
 
     assert source.read_bytes() == code.replace(b"fetchHTTP2Data", b"fetch_http2_data")
+    assert (backup / filename).read_bytes() == code
 
 
 def test_python_rewrite_preserves_string_data(tmp_path: Path) -> None:
