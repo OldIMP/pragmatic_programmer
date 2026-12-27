@@ -1,4 +1,6 @@
-"""Exercise 12 - report lower camelCase names and optionally rewrite them."""
+"""Exercise 12 - report lower camelCase names.
+Exercise 13 - optionally rewrite them.
+"""
 
 import argparse
 import re

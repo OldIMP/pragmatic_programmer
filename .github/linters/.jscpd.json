@@ -5,7 +5,7 @@
     "**/__snapshots__/**",
     "**/node_modules/**",
     "**/package-lock.json",
-    "exercise_12/test_data/**"
+    "exercise_12_13/test_data/**"
   ],
   "absolute": true
 }

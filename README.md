@@ -10,16 +10,14 @@
 
 ### [Exercise 11](./exercise_11): YAML to JSON
 
-### [Exercise 12](./exercise_12): camelCase to snake_case
+### [Exercise 12/13](./exercise_12_13): camelCase to snake_case
 
-Run `python exercise_12\exercise_12_camel_to_snake.py PATH` to report lower
-camelCase names with file and line numbers in Python, Java, Kotlin, JavaScript,
-and TypeScript files. Add `-w`/`--write` to rewrite the matches in place. The scan
-includes Javadoc `@param` names and backticked names in Python docstrings, but
-skips ordinary quoted text. Files are parsed with tree-sitter, so only real
-identifiers are renamed, but references are not resolved across files. The
-grammars come from `tree-sitter-language-pack`, which downloads them on first
-use, so the first run needs network access.
+Report lower camelCase names with file and line numbers in Python, Java, Kotlin, JavaScript and TypeScript files.
+Add `-w`/`--write` to rewrite the matches in place.
+The scan includes Javadoc `@param` names and backticked names in Python docstrings, but skips ordinary quoted text.
+
+Files are parsed with tree-sitter, so only real identifiers are renamed, but references are not resolved across files.
+The grammars come from `tree-sitter-language-pack`, which downloads them on first use, so the first run needs network access.
 
 ## [Exercise 6-8](./exercise_7_8): Peggy / Regular Expression
 

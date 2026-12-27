@@ -1,7 +1,7 @@
 naming:
   ConstructorParameterNaming:
     # Intentional snake_cases since that's the whole purpose
-    excludes: &intentional_snake_case "**/exercise_12/test_data/expected/kotlin/**/*.kt"
+    excludes: &intentional_snake_case "**/exercise_12_13/test_data/expected/kotlin/**/*.kt"
   FunctionNaming:
     excludes:
       - "**/test/**"

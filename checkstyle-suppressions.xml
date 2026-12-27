@@ -6,5 +6,5 @@
 
 <suppressions>
     <!-- Test data contains intentionally snake_case names -->
-    <suppress checks=".+Name" files="exercise_12[/\\]test_data[/\\]expected[/\\]java[/\\].+\.java"/>
+    <suppress checks=".+Name" files="exercise_12_13[/\\]test_data[/\\]expected[/\\]java[/\\].+\.java"/>
 </suppressions>

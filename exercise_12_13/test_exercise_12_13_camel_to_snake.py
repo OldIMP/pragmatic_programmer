@@ -1,9 +1,9 @@
-"""Tests for the Exercise 12 scanner and rewriter."""
+"""Tests for the Exercise 12 scanner and Exercise 13 rewriter."""
 
 import shutil
 from pathlib import Path
 
-from exercise_12_camel_to_snake import ENCODING, Occurrence, camel_to_snake
+from exercise_12_13_camel_to_snake import ENCODING, Occurrence, camel_to_snake
 
 
 def _files_by_path(root: Path) -> dict[Path, bytes]:
