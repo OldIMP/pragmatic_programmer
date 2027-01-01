@@ -22,3 +22,5 @@ The grammars come from `tree-sitter-language-pack`, which downloads them on firs
 ## [Exercise 6-8](./exercise_7_8): Peggy / Regular Expression
 
 [![Node.js CI](https://github.com/OldIMP/pragmatic_programmer/actions/workflows/node.js.yml/badge.svg)](https://github.com/OldIMP/pragmatic_programmer/actions/workflows/node.js.yml)
+
+## [Exercise 14](./exercise_14): DBC Kitchen Blender
